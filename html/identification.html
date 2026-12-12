@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PATPEN - Identification du contributeur</title>
+
+    <link rel="icon" type="image/png" href="../images/logos/Favicon.png">
+    <link rel="stylesheet" type="text/css" href="../css/identification.css">
+
+    <script src="../scripts/identification.js" defer></script>
+</head>
+
+<body>
+
+    <div class="conteneur">
+
+        <div class="carte">
+
+            <div class="entete">
+
+                <div class="titre-PATPEN">
+                    <img src="../images/logos/PatPen.svg"
+                         alt="Logo PATPEN"
+                         class="icone-PATPEN">
+
+                    <h1>PATPEN</h1>
+                </div>
+
+                <p>Patrimoine &amp; Mémoire de Pénestin</p>
+
+            </div>
+
+            <div class="section">
+
+                <h2>👤 Identification du contributeur</h2>
+
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" id="nom">
+                </div>
+
+                <div class="form-group">
+                    <label>Prénom *</label>
+                    <input type="text" id="prenom">
+                </div>
+
+                <div class="form-group">
+                    <label>Adresse e-mail *</label>
+                    <input type="email" id="email">
+                </div>
+
+                <div class="form-group">
+                    <label>Téléphone (facultatif)</label>
+                    <input type="tel" id="telephone">
+                </div>
+
+                <div class="form-group">
+                    <label>Association / organisme (facultatif)</label>
+                    <input type="text" id="association">
+                </div>
+
+            </div>
+
+            <div class="rgpd">
+
+                <h3>Protection des données personnelles</h3>
+
+                <p></p>
+
+                <p>
+                Elles sont utilisées uniquement pour identifier les auteurs des
+                contributions et permettre d'éventuels échanges concernant les informations
+                transmises.
+                </p>
+
+                <p>
+                Conformément au RGPD, vous disposez d'un droit d'accès, de rectification
+                et de suppression de vos données.</p>
+
+                <p>
+                Les données personnelles sont conservées sur les serveurs Google Workspace de la commune de Pénestin 
+                et accessibles uniquement aux personnes habilitées à la gestion du projet PATPEN.</p>
+
+                <p> 
+                Elles sont conservées pendant la durée du projet puis supprimées conformément aux obligations légales.
+                </p>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="consentementRGPD">
+                    J'accepte le traitement de mes données personnelles dans le cadre du projet PATPEN. *
+                </label>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="autorisationContact">
+                    J'accepte d'être recontacté pour compléter ma contribution.
+                </label>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="autorisationPublication">
+                    J'autorise la publication de mon nom comme contributeur.
+                </label>
+
+            </div>
+
+            <div class="info">
+
+                <h3>📋 Étape suivante</h3>
+
+                <p>
+                Après validation de votre identité, vous serez dirigé vers le formulaire
+                de contribution afin de décrire l'élément patrimonial à inventorier
+                (localisation, photographie, description, historique, etc.).
+                </p>
+
+            </div>
+
+            <div class="boutons">
+
+                <button class="btn btn-principal"
+                        onclick="continuer()">
+
+                Continuer vers la contribution →
+
+                </button>
+
+                <button class="btn btn-secondaire"
+                        onclick="chargerCoordonnees()">
+
+                Recharger mes coordonnées
+
+                </button>
+
+                <button class="btn btn-danger"
+                        onclick="oublierCoordonnees()">
+
+                Oublier mes coordonnées
+
+                </button>
+
+            </div>
+
+            <div id="message" class="message"></div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

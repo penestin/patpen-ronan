@@ -1,0 +1,202 @@
+:root{
+    --patpen:#205BA4;
+    --patpen-dark:#184781;
+    --patpen-light:#EAF2FB;
+    --patpen-ultra:#F5F9FE;
+    --texte:#333;
+    --bordure:#D4E1F2;
+}
+
+html,body{
+    margin:0;
+    background:#F7FAFE;
+    font-family:'Segoe UI',sans-serif;
+    color:var(--texte);
+}
+
+
+body{
+    width:50%;
+    max-width:800px;
+    margin:0 auto;
+    background:#F7FAFE;
+}
+
+@media(max-width:768px){
+
+    body{
+        width:100%;
+    }
+
+}
+
+html,body{
+    margin:0;
+    background:#F7FAFE;
+    font-family:'Segoe UI',sans-serif;
+    color:var(--texte);
+}
+    
+.header{
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:999;
+    padding:15px;
+    border-bottom:1px solid var(--bordure);
+}
+
+.btn-retour{
+    border:none;
+    background:var(--patpen);
+    color:white;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.btn-retour:hover{
+    background:var(--patpen-dark);
+}
+
+h1{
+    margin:15px 0;
+    color:var(--patpen);
+    font-size:2.7rem;
+    line-height:1.1;
+}
+
+.badge{
+
+    display:inline-block;
+    background:#e7f4ea;
+    color:#217346;
+    font-weight:bold;
+    border-radius:20px;
+    padding:8px 15px;
+}
+
+.galerie{
+
+    padding:15px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:10px;
+}
+    
+.galerie img{
+    width:100%;
+    height:auto;
+    max-height:500px;
+    object-fit:contain;
+    border-radius:25px;
+    background:#ddd;
+}
+    
+.adresse{
+    margin:0 15px 15px;
+    background:var(--patpen-light);
+    border:1px solid #c9daef;
+    border-radius:18px;
+    padding:22px;
+}
+
+.btn-carte{
+    margin-top:15px;
+    display:inline-block;
+    background:var(--patpen);
+    color:white;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.btn-carte:hover{
+    background:var(--patpen-dark);
+}
+
+.section{
+
+    padding:25px 20px;
+    border-top:1px solid var(--bordure);
+    background:white;
+}
+
+.label{
+
+    color:#666;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.valeur{
+
+    line-height:1.6;
+    font-size:1.2rem;
+}
+
+.meta{
+    padding:20px;
+    background:var(--patpen-ultra);
+    border-top:1px solid #d9e4f3;
+}
+
+.meta-grid{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+#carte{
+
+    height:350px;
+}
+
+.footer{
+    background:#EAF2FB;
+    padding:25px;
+    line-height:1.6;
+    color:#4a4a4a;
+}
+
+@media(max-width:768px){
+
+    .galerie{
+        display:block;
+    }
+    .galerie img{
+        height:auto;
+        max-height:350px;
+        margin-bottom:10px;
+    }
+    .fiche{
+        width:100%;
+        max-width:none;
+        margin:0;
+        border-radius:0;
+    }
+    .section{
+        padding:20px 15px;
+    }
+    .meta-grid{
+        grid-template-columns:1fr;
+    }
+    .valeur{
+        font-size:1.05rem;
+    }
+
+
+    .section{
+        padding:20px;
+    }
+
+    .valeur{
+        font-size:1.05rem;
+    }
+
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PATPEN | Patrimoine et Mémoire de Pénestin</title>
+
+    <link rel="icon" type="image/png" href="images/logos/Favicon.png">
+    <link rel="stylesheet" href="css/main.css">
+
+    <script type="module" src="scripts/modules/index.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="bandeau-construction">
+        🚧 • Site en construction • 🚧
+    </div>
+
+    <header>
+
+        <div class="logo">
+
+            <img src="images/logos/PatPen.svg" alt="Logo PatPen">
+
+            <div class="titre">
+                <h1>PATPEN</h1>
+                <p>Patrimoine & Mémoire de Pénestin</p>
+            </div>    
+
+            <img src="images/logos/LogoPenestin.png" alt="Logo de Pénestin" class="logo-penestin">
+
+        </div>
+
+    </header>
+
+    <section class="hero">
+
+        <h2>Découvrez le patrimoine de Pénestin</h2>
+
+        <p>
+            PATPEN permet de localiser, documenter et partager
+            les éléments du patrimoine local :
+            puits, fontaines, lavoirs, fours à pain,
+            croix, mégalithes, moulins, maisons remarquables et
+            autres témoins de la mémoire de la commune.
+        </p>
+
+    </section>
+
+    <section class="blocs">
+
+        <div class="carte">
+
+            <h3>Consulter</h3>
+
+            <p>
+                Explorez les éléments patrimoniaux recensés :
+                <br>
+                - Sur la carte ci-dessous, pour visualiser l’ensemble des éléments enregistrés.
+                <br>
+                - Par catégorie, pour consulter la liste des éléments recensés et afficher une carte dédiée à la catégorie sélectionnée.
+            </p>
+
+        </div>
+
+        <div class="carte">
+
+            <h3>Participer</h3>
+
+            <p>
+                Vous connaissez un élément patrimonial non recensé ?
+                Ajoutez une contribution après identification.
+                <a href="html/contribuer.html" class="btn-plus">✚</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="section-categories">
+
+        <div class="carte">
+
+            <h3>Catégories du patrimoine</h3>
+
+            <div class="categorie" id="categories"></div>
+
+        </div>
+
+    </section>
+
+    <section id="carte" class="section-map">
+
+        <h2>Carte du patrimoine</h2>
+
+        <div class="map-container">
+
+            <iframe
+                src="html/carte.html"
+                title="Carte PATPEN">
+            </iframe>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h3>© <img src="images/logos/PatPen.svg" alt="Logo PatPen" style="height:40px;vertical-align:middle;"> 2026</h3>
+
+        <p>
+            Projet participatif de valorisation du patrimoine local de Pénestin
+        </p>
+
+        <p style="margin-top:10px;">
+            <a href="html/mentions-legales.html" target="_blank" rel="noopener noreferrer">Mentions légales</a>
+        </p>
+
+        <p style="margin-top:10px;">
+            <a href="html/apropos.html" target="_blank" rel="noopener noreferrer">À propos de PATPEN</a>
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

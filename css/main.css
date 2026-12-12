@@ -1,0 +1,268 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:white;
+    color:#333;
+}
+
+/* =====================================================
+   BANDEAU CONSTRUCTION
+===================================================== */
+
+.bandeau-construction{
+    background:#fff273;
+    color:#333;
+    text-align:center;
+    font-weight:bold;
+    font-size:22px;
+    padding:12px;
+    margin:10px auto 20px auto;
+    border-radius:8px;
+    max-width:800px;
+    box-shadow:0 3px 8px rgba(0,0,0,.25);
+}
+
+/* ======================
+   HEADER
+====================== */
+
+header{
+    background:#344e94;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+}
+
+.titre h1{
+    font-size:2rem;
+}
+
+.titre p{
+    opacity:.9;
+}
+
+.logo-penestin{
+ width:150px;
+ max-width:30%;
+ height:auto;
+ object-fit:contain;
+ background:white;
+ border-radius:8px;
+ padding:5px;
+}
+
+@media (max-width:768px){
+ .logo-penestin{
+  width:90px;
+ }
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+}
+
+/* ======================
+   HERO
+====================== */
+
+.hero{
+    background:white;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.hero h2{
+    margin-bottom:15px;
+    color:#344e94;
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.6;
+}
+
+/* ======================
+   BLOCS
+====================== */
+
+.blocs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.carte{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.carte h3{
+    color:#344e94;
+    margin-bottom:15px;
+}
+
+.categorie{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+/* ======================
+   BADGES
+====================== */
+
+.badge{
+    display:inline-block;
+    background:#eaf6ef;
+    color:#344e94;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:25px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.badge:hover{
+    background:#344e94;
+    color:white;
+}
+
+/* ======================
+   CATEGORIES
+====================== */
+
+.section-categories{
+    padding:0 30px 30px;
+}
+
+/* ======================
+   CARTE PATPEN
+====================== */
+
+.section-map{
+    padding:20px 30px 30px;
+}
+
+.section-map h2{
+    margin-bottom:20px;
+    color:#344e94;
+}
+
+.map-container{
+    width:100%;
+    height:75vh;
+    overflow:hidden;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+.map-container iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+/* ======================
+   BOUTON CONTRIBUER
+====================== */
+
+.btn-plus{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    width:29px;
+    height:29px;
+
+    margin-left:10px;
+
+    background:#2f6db5;
+    color:white;
+    text-decoration:none;
+
+    font-size:16px;
+    font-weight:bold;
+
+    border-radius:5px;
+    box-shadow:0 2px 4px rgba(0,0,0,.25);
+}
+
+/* ======================
+   FOOTER
+====================== */
+
+footer{
+    background:#344e94;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+footer a{
+    color:white;
+    text-decoration:underline;
+}
+
+/* ======================
+   MOBILE
+====================== */
+
+@media (max-width:768px){
+
+    .blocs{
+        grid-template-columns:1fr;
+        padding:8px;
+        gap:12px;
+    }
+
+    .carte{
+        padding:12px;
+    }
+
+    .section-map{
+        padding:10px 20px 20px 20px;
+    }
+
+    .map-container{
+        width:95%;
+        margin:auto;
+        height:65vh;
+        border-radius:16px;
+    }
+
+    .titre h1{
+        font-size:1.6rem;
+    }
+
+    .bandeau-construction{
+        font-size:18px;
+    }
+}

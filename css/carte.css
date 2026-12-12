@@ -1,0 +1,589 @@
+html,
+body{
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+
+
+
+
+
+      
+body{
+    margin:0;
+}
+
+
+#map{
+    width:100%;
+    height:100%;
+}
+
+/* ==========================
+   PANNEAU DETAIL
+========================== */
+
+.fiche-panel{
+    position:fixed;
+    background:white;
+    z-index:9999;
+    overflow-y:auto;
+    box-shadow:0 0 20px rgba(0,0,0,.25);
+}
+
+/* ==========================
+   VERSION PC
+========================== */
+
+@media (min-width:769px){
+
+    .fiche-panel{
+
+        top:0;
+        right:-450px;
+
+        width:420px;
+        height:100vh;
+
+        transition:right .3s ease;
+
+        border-radius:0;
+    }
+
+    .fiche-panel.open{
+
+        right:0;
+    }
+}
+
+/* ==========================
+   VERSION MOBILE
+========================== */
+
+@media (max-width:768px){
+
+    html,
+    body{
+        width:100%;
+        height:100%;
+        overflow:hidden;
+    }
+
+    /* Carte plein écran */
+    #map{
+        position:absolute;
+        top:0;
+        left:0;
+        right:0;
+        bottom:0;
+        width:100%;
+        height:100%;
+    }
+
+    /* Bouton recentrage légèrement plus bas */
+    .map-btn{
+        top:80px;
+        right:10px;
+    }
+
+    /* Panneau détail */
+    .fiche-panel{
+
+        left:0;
+        right:0;
+
+        bottom:-85vh;
+
+        height:80vh;
+
+        width:100%;
+
+        transition:bottom .3s ease;
+
+        border-radius:20px 20px 0 0;
+    }
+
+    .fiche-panel.open{
+        bottom:0;
+    }
+
+    /* Image plus grande */
+    .card-photo img{
+        height:220px;
+    }
+
+    /* Texte plus confortable */
+    .fiche-title{
+        font-size:24px;
+    }
+
+    .tuile-info{
+        padding:15px;
+    }
+
+    .description-card{
+        font-size:16px;
+        line-height:1.6;
+    }
+
+    /* Fond de carte */
+    .basemap-panel{
+
+        left:10px;
+        right:10px;
+
+        width:auto;
+
+        top:70px;
+    }
+
+    .basemap-grid{
+        gap:10px;
+        padding:15px;
+    }
+}
+
+
+
+
+
+
+
+
+      
+/* ==========================
+   CONTENU FICHE
+========================== */
+
+.drag-bar{
+
+    width:50px;
+    height:5px;
+
+    background:#bdbdbd;
+
+    border-radius:5px;
+
+    margin:10px auto;
+}
+
+.panel-header{
+
+    position:relative;
+
+    height:0;
+
+    padding:0;
+
+    border:none;
+}
+
+      
+.panel-header button{
+
+    position:absolute;
+
+    top:8px;
+
+    right:15px;
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    font-size:28px;
+
+    color:#666;
+
+    z-index:1000;
+}
+
+.tuile-photo{
+
+    padding:6px;
+}
+
+.tuile-photo img{
+
+    width:100%;
+
+    max-height:100px;
+
+    object-fit:cover;
+
+    border-radius:8px;
+
+    display:block;
+}
+
+.tuile-info{
+
+    padding:10px;
+}
+
+.tuile-info h2{
+
+    margin-top:0;
+    color:#205ba4;
+}
+
+.tuile-info p{
+
+    margin:10px 0;
+
+    line-height:1.5;
+}
+
+.card-photo{
+
+    margin:15px;
+
+    background:white;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.10);
+}
+
+.card-photo img{
+
+    width:100%;
+
+    height:160px;
+
+    object-fit:cover;
+
+    display:block;
+}
+.fiche-title{
+
+    color:#205ba4;
+
+    font-size:30px;
+
+    margin:10px 0;
+
+    font-weight:700;
+}
+
+.separator{
+
+    height:1px;
+
+    background:#dddddd;
+
+    margin:15px 0;
+}
+
+.description-card{
+
+    background:#eef4fb;
+
+    border-left:5px solid #205ba4;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    line-height:1.6;
+}
+
+.info-bloc{
+
+    padding:12px 0;
+
+    border-bottom:1px solid #e5e5e5;
+}
+
+.info-bloc label{
+
+    display:block;
+
+    color:#666;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    margin-bottom:6px;
+}
+
+.panel-toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:10px 15px;
+
+    border-bottom:1px solid #e5e5e5;
+}
+
+.close-btn{
+
+    border:none;
+
+    background:none;
+
+    color:#777;
+
+    font-size:26px;
+
+    cursor:pointer;
+}
+
+.fiche-btn{
+
+    border:none;
+
+    background:#205ba4;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:8px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}      
+
+.leaflet-control-addfiche a{
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#205ba4;
+    color:#fff !important;
+
+    text-decoration:none;
+
+    border-radius:8px;
+
+    font-size:28px;
+    font-weight:bold;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.25);
+}
+
+.leaflet-control-addfiche a:hover{
+
+    background:#184b88;
+}
+
+.leaflet-control-addfiche{
+
+    margin-top:10px;
+}
+
+
+.leaflet-control-basemap a{
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:white;
+    color:#333;
+
+    border-radius:8px;
+
+
+
+
+
+      
+
+    text-decoration:none;
+
+    font-size:22px;
+}
+
+.basemap-panel{
+
+    position:absolute;
+
+    top:20px;
+    left:70px;
+
+    width:320px;
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:
+        0 6px 30px rgba(0,0,0,.25);
+
+    z-index:9999;
+
+    display:none;
+}
+
+.basemap-panel.open{
+    display:block;
+}
+
+
+.basemap-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:15px;
+
+    padding:20px;
+}
+
+.basemap-item{
+
+    cursor:pointer;
+
+    text-align:center;
+}
+
+.basemap-item img{
+
+    width:100%;
+    height:90px;
+
+    object-fit:cover;
+
+    border-radius:16px;
+
+    border:3px solid transparent;
+}
+
+.basemap-item.active img{
+
+    border-color:#b34ca0;
+}
+
+.basemap-header{
+
+    display:flex;
+    align-items:center;
+
+    gap:15px;
+
+    padding:20px;
+
+    border-bottom:1px solid #ddd;
+}
+
+.basemap-header h2{
+
+    margin:0;
+
+    font-size:26px;
+}
+
+.close-map-panel{
+
+    cursor:pointer;
+
+    font-size:38px;
+
+    color:#666;
+}
+
+.basemap-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    padding:20px;
+}
+
+.basemap-item{
+
+    cursor:pointer;
+
+    text-align:center;
+}
+
+.basemap-item span{
+
+    display:block;
+
+    margin-top:8px;
+
+    font-size:15px;
+}
+
+.basemap-item img{
+
+    width:100%;
+
+    height:100px;
+
+    object-fit:cover;
+
+    border-radius:14px;
+
+    border:3px solid transparent;
+}
+
+.basemap-item.active img{
+
+    border-color:#b24d9a;
+}
+
+
+
+      .map-btn{
+    position:fixed;
+    top:135px;
+    right:10px;
+    z-index:9998;
+
+    width:44px;
+    height:44px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#205ba4;
+    color:white;
+
+    font-size:24px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+
+.map-btn:hover{
+    background:#184b88;
+}

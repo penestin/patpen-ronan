@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>PATPEN - Carte du patrimoine</title>
+
+    <link rel="icon" type="image/png" href="../images/logos/Favicon.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../css/carte.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+    <script type="module" src="../scripts/modules/carteCategs.js" defer></script>
+    <script src="../scripts/carte.js" defer></script>
+</head>
+
+<body>
+
+    <div id="map"></div>
+
+    <button id="btnRecenter" class="map-btn">
+        ⌖
+    </button>
+  
+
+<!-- ==========================
+     FICHE PATRIMOINE
+========================== -->
+
+    <div id="fichePanel" class="fiche-panel">
+
+        <div class="drag-bar"></div>
+
+        <div class="panel-toolbar">
+
+            <button
+                class="close-btn"
+                onclick="fermerPanel()">
+                ✕
+            </button>
+
+            <button
+                class="fiche-btn"
+                onclick="ouvrirFicheComplete()">
+                FICHE
+            </button>
+
+        </div>
+
+        <div class="card-photo">
+
+            <img id="fichePhoto"
+                 src=""
+                 alt="Photo du patrimoine">
+
+        </div>
+
+        <div class="tuile-info">
+
+            <h2 id="ficheTitre" class="fiche-title"></h2>
+
+            <div class="separator"></div>
+
+            <div class="description-card">
+
+                <div id="ficheDescription"></div>
+
+            </div>
+
+            <div class="info-bloc">
+
+                <label>Catégorie</label>
+
+                <div id="ficheCategorie"></div>
+
+            </div>
+
+            <div class="info-bloc">
+
+                <label>Commune</label>
+
+                <div id="ficheCommune"></div>
+
+            </div>
+
+            <div class="info-bloc">
+
+                <label>Adresse</label>
+
+                <div id="ficheAdresse"></div>
+
+            </div>
+
+        </div>
+          
+    </div>
+
+    <div id="basemapPanel" class="basemap-panel">
+
+        <div class="basemap-header">
+            <span onclick="toggleBasemapPanel()" class="close-map-panel">✕</span>
+            <h2>Fonds de carte</h2>
+        </div>
+
+        <div class="basemap-grid">
+
+            <div class="basemap-item active"
+                 onclick="changeBaseMap('osm',this)">
+                <img src="../images/fonds/osm.jpg">
+                <span>OpenStreetMap</span>
+            </div>
+
+            <div class="basemap-item"
+                 onclick="changeBaseMap('topo',this)">
+                <img src="../images/fonds/topo.jpg">
+                <span>Relief</span>
+            </div>
+
+
+            <div class="basemap-item"
+                 onclick="changeBaseMap('satellite',this)">
+                <img src="../images/fonds/satellite.jpg">
+                <span>Photo aérienne</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="categoriesExistantes" style="display: none;"></div>
+
+</body>
+
+</html>
+
