@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>PATPEN - Inventaire patrimonial</title>
+
+    <link rel="icon" type="image/png" href="../images/logos/Favicon.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="stylesheet" href="../css/formulaire.css">
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+    <script type="module" src="../scripts/modules/formulaireCategs.js" defer></script>
+    <script src="../scripts/formulaire.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+       <a href="../index.html" class="btn-home">🏠 Retour à l'accueil</a>    
+    </header>
+
+    <div class="app">
+
+        <div class="sidebar">
+
+            <h2>Contribuer à PATPEN</h2>
+
+            <ol>
+                <li class="step active-step" id="sideStep1">Localisation</li>
+                <li class="step" id="sideStep2">Illustrations</li>
+                <li class="step" id="sideStep3">Désignation</li>
+                <li class="step" id="sideStep4">Propriété</li>
+                <li class="step" id="sideStep5">Description</li>
+                <li class="step" id="sideStep6">Historique</li>
+                <li class="step" id="sideStep7">Observations</li>
+                <li class="step" id="sideStep8">Vérification</li>
+            </ol>
+
+        </div>
+
+        <div class="content">
+
+            <!-- PAGE 1 -->
+
+            <div class="page" id="step1">
+
+                <h2>1. Localisation</h2>
+
+                <div id="map"></div>
+
+                <input id="lat" name="latitude" readonly>
+
+                <input id="lng" name="longitude" readonly>
+
+                <input id="commune" value="Pénestin">
+
+                <input id="adresse" placeholder="Adresse" onchange="rechercherAdresse()">
+
+            </div>
+
+            <!-- PAGE 2 -->
+
+            <div class="page" id="step2" style="display:none;">
+
+                <h2>2. Illustrations</h2>
+
+                <div id="photosList">
+                    Il est possible d'ajouter jusqu'à 3 illustrations, 5Mo maximum par fichier
+                </div>
+
+                <br>
+                <br>
+                
+                <dialog id="photoModal">
+                    
+                    <input type="file" id="photoFile" accept="image/*">
+
+                    <textarea id="photoLegende" placeholder="Légende"></textarea>
+
+                    <input id="photoCredit" placeholder="Crédit photo">
+
+                    <button onclick="closePhotoModal()">
+                        Fermer
+                    </button>
+
+                    <button onclick="addPhoto()">
+                        Ajouter
+                    </button>
+                </dialog>
+                
+                <button id="btnAddPhoto" onclick="openPhotoModal()">
+                  Ajouter une illustration
+                </button>         
+                
+            </div>
+
+            <!-- PAGE 3 -->
+
+            <div class="page" id="step3" style="display:none;">
+
+                <h2>3. Désignation</h2>
+
+                <select id="categorie"></select>
+
+                <input id="nom" placeholder="Nom du patrimoine">
+
+            </div>
+
+            <!-- PAGE 4 -->
+
+            <div class="page" id="step4" style="display:none;">
+
+                <h2>4. Propriété</h2>
+
+                <input id="proprietaire" placeholder="Propriétaire">
+
+                <select id="acces">
+                    <option>Libre</option>
+                    <option>Restreint</option>
+                </select>
+
+            </div>
+
+            <!-- PAGE 5 -->
+
+            <div class="page" id="step5" style="display:none;">
+
+                <h2>5. Description</h2>
+
+                <textarea id="description" placeholder="Description"></textarea>
+
+                <input id="materiaux" placeholder="Matériaux">
+
+            </div>
+
+            <!-- PAGE 6 -->
+
+            <div class="page" id="step6" style="display:none;">
+
+                <h2>6. Historique</h2>
+
+                <input id="periode" placeholder="Période">
+
+                <textarea id="historique" placeholder="Historique"></textarea>
+
+            </div>
+
+            <!-- PAGE 7 -->
+
+            <div class="page" id="step7" style="display:none;">
+
+                <h2>7. Observations</h2>
+
+                <textarea id="commentaires" placeholder="Commentaires"></textarea>
+  
+            </div>
+
+            <!-- PAGE 8 -->
+
+            <div class="page" id="step8" style="display:none;">
+
+                <h2>8. Vérification et envoi</h2>
+
+                <h3>Résumé</h3>
+
+                <div id="resume-card" class="resume-card">
+                  <div class="resume-grid">
+
+                    <!-- 1. Localisation -->
+
+                    <div class="info-item">
+                      <strong>📍 Coordonnées</strong>
+                      <span id="r-coords"></span>
+                    </div>
+
+                    <div class="info-item">
+                      <strong>🏘️ Commune</strong>
+                      <span id="r-commune"></span>
+                    </div>
+
+                    <div class="info-item">
+                      <strong>📮 Adresse</strong>
+                      <span id="r-adresse"></span>
+                    </div>
+
+                    <!-- 2. Illustrations -->
+
+                    <div class="info-item">
+                      <strong>📷 Photo</strong>
+                      <span id="r-photos"></span>
+                    </div>
+
+                    <!--
+                    <div class="info-item">
+                      <strong>📝 Légende photo</strong>
+                      <span id="r-legende">-</span>
+                    </div>
+
+                    <div class="info-item">
+                      <strong>📸 Crédit photo</strong>
+                      <span id="r-credit">-</span>
+                    </div>
+                    -->
+
+                    <!-- 3. Désignation -->
+
+                    <div class="info-item">
+                      <strong>📂 Catégorie</strong>
+                      <span id="r-categorie"></span>
+                    </div>
+
+
+                    <div class="info-item">
+                      <strong>🏷️ Nom</strong>
+                      <span id="r-nom"></span>
+                    </div>
+
+                    <!-- 4. Propriété -->
+
+                    <div class="info-item">
+                      <strong>🏠 Propriétaire</strong>
+                      <span id="r-proprietaire"></span>
+                    </div>
+
+                    <div class="info-item">
+                      <strong>🚶 Accès</strong>
+                      <span id="r-acces"></span>
+                    </div>
+
+                    <!-- 5. Description -->
+
+                    <div class="info-item">
+                      <strong>📄 Description</strong>
+                      <span id="r-description"></span>
+                    </div>
+
+                    <div class="info-item">
+                      <strong>🧱 Matériaux</strong>
+                      <span id="r-materiaux"></span>
+                    </div>
+
+                    <!-- 6. Historique -->
+
+                    <div class="info-item">
+                      <strong>📅 Période</strong>
+                      <span id="r-periode"></span>
+                    </div>
+
+                    <div class="info-item">
+                      <strong>📜 Historique</strong>
+                      <span id="r-historique"></span>
+                    </div>
+
+                    <!-- 7. Observations -->
+
+                    <div class="info-item">
+                      <strong>💬 Commentaires</strong>
+                      <span id="r-commentaires"></span>
+                    </div>
+
+                  </div>
+                </div>
+            
+                <button type="button" id="sendBtn" class="send-btn" onclick="sendContribution()">
+
+                    Envoyer la contribution
+
+                </button>
+
+                <div id="success" class="success">
+                    ✅ Contribution enregistrée dans PATPEN.
+                </div>
+
+                <div id="error" class="error">
+                ❌ Erreur pendant l'envoi.
+                </div>
+
+
+                <div id="actions-fin" style="display:none;">
+
+                    <a
+                        href="../index.html"
+                        class="btn-home">
+
+                        🏠 Retour à l'accueil
+
+                    </a>
+
+                    <button
+                        type="button"
+                        id="newContribution"
+                        class="btn-home">
+
+                        ➕ Nouvelle contribution
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="nav">
+
+                <button id="btn-prev" type="button" onclick="prev()" style="visibility:hidden;">
+                Précédent
+                </button>
+
+                <button id="btn-next" type="button" onclick="next()">
+                Suivant
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
